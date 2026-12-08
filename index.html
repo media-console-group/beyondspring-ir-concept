@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<title>BeyondSpring Inc. (Nasdaq: BYSI) | Investor Relations Concept</title>
+<meta name="description" content="An independent design concept for the BeyondSpring (Nasdaq: BYSI) investor relations page. Not affiliated with BeyondSpring Inc.; the official IR site is https://beyondspringpharma.com/investors/.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+/* mc:tokens */
+:root{
+  /* palette.mjs --brand "#6bb24b,#266fae,#8f806b" --strategy full-palette  (full-palette)
+     accent   #6bb24b oklch(0.694 0.155 137.1)
+     accent-2 #266fae oklch(0.528 0.122 248.7)
+     accent-3 #8f806b oklch(0.608 0.036 76.2)
+     measured: white on --accent-ink 6.76:1, --accent-ink on --paper 6.58:1, --text-mid on --tint 5.66:1 */
+  --H: 137.1; --Hn: 137.1;
+  --accent:        oklch(0.694 0.155 137.1); /* bright: fills on light stock; text only on dark where --check proves >= 4.5; real */
+  --accent-lo:     oklch(0.694 0.155 137.1 / 0.14);
+  --accent-lt:     oklch(0.86 0.124 137.1); /* bright accent ON dark surfaces */
+  --accent-ink:    oklch(0.46 0.139 137.1); /* TEXT, links, primary-button background */
+  --accent-ink-d:  oklch(0.40 0.121 137.1); /* hover */
+  --accent-2:      oklch(0.528 0.122 248.7); /* real */
+  --accent-2-lt:   oklch(0.86 0.072 248.7);
+  --accent-2-ink:  oklch(0.46 0.122 248.7);
+  --accent-3:      oklch(0.78 0.064 76.2); /* derived L0.78 */
+  --accent-3-lt:   oklch(0.86 0.051 76.2);
+  --accent-3-ink:  oklch(0.46 0.036 76.2);
+  --ink:           oklch(0.26 0.010 137.1); /* headings */
+  --deep:          oklch(0.25 0.075 137.1); /* permanently dark band */
+  --deep-2:        oklch(0.18 0.054 137.1); /* gravest band / footer */
+  --paper:         oklch(0.99 0.004 137.1);
+  --card:          oklch(0.996 0.004 137.1);
+  --tint:          oklch(0.965 0.020 137.1); /* .sec-tint band, concept note, card interiors */
+  --tint-2:        oklch(0.91 0.035 137.1); /* borders, ghost outlines, the darker of two light bands */
+  --text:          oklch(0.31 0.009 137.1);
+  --text-mid:      oklch(0.49 0.011 137.1);
+  --line:          oklch(0.30 0.010 137.1 / 0.13);
+  --line-d:        oklch(0.98 0.020 137.1 / 0.14);
+  /* surface-slot defaults (foundation surface block); retune in surface.css */
+  --sheet-edge:    oklch(0.40 0.121 137.1 / 0.26);
+  --blind:         oklch(1.00 0.000 0 / 0.5);
+  --blind-k:       oklch(1.00 0.000 0 / 0.85);
+  --sheet-neg:     oklch(0.98 0.020 137.1 / 0.05);
+  --serif:         'Gelasio', Georgia, serif;
+  --sans:          'IBM Plex Sans', system-ui, sans-serif;
+  --mono:          'Geist Mono', ui-monospace, monospace;
+  --wrap: 1140px; --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* mc:substrate 9576b9be1505 */
+/* mediaconsole substrate: inlined by scripts/scaffold.mjs, identical on every page. Never edit or retype it;
+   override in page/layer.css or page/surface.css (both load after it). Band: all. Hue-parametric: colours are
+   tokens or oklch(... var(--Hn)). Integrity: opaque nav, content visible without JS, print and forced-colors safe. */
+:where(:root){--wrap:1140px;--ease:cubic-bezier(0.22, 1, 0.36, 1)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;scroll-padding-top:88px}
+body{font-family:var(--sans);color:var(--text);background:var(--paper);font-size:16px;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none} img,svg{display:block;max-width:100%} button{font:inherit;cursor:pointer}
+::selection{background:var(--accent-lt);color:var(--deep)}
+:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px;border-radius:2px}
+.sec-dark :focus-visible,.snapshot :focus-visible,footer :focus-visible{outline-color:var(--accent-lt)}
+.wrap{width:min(var(--wrap),100% - 44px);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:200;background:var(--deep);color:#fff;padding:10px 16px;border-radius:6px;font-size:.85rem;transition:top .2s var(--ease)}
+.skip-link:focus{top:12px}
+.concept-note{background:var(--tint);color:var(--accent-ink-d);font-size:.78rem;text-align:center;padding:8px 16px;position:relative;z-index:101}
+.concept-note a{color:inherit;font-weight:600;text-decoration:underline}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.01em;color:var(--ink)}
+h1{font-size:clamp(2.35rem,5.3vw,4rem)} h2{font-size:clamp(1.7rem,3.4vw,2.5rem)} h3{font-size:clamp(1.15rem,2vw,1.4rem)}
+p{max-width:68ch}
+.eyebrow{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);display:inline-flex;align-items:center;gap:9px;margin-bottom:16px}
+.eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.lead{font-size:clamp(1.08rem,1.7vw,1.3rem);line-height:1.55;color:var(--text-mid)}
+/* four house buttons: primary + ghost on light stock, primary-light + ghost-light on dark stock.
+   Text on dark uses --accent-lt, never --accent (D16: --accent may be a mid-L real brand colour; it is a fill). */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:11px 22px;border-radius:8px;font-family:var(--sans);font-size:.82rem;font-weight:600;letter-spacing:.02em;border:1.5px solid transparent;background:transparent;transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
+.btn:hover{transform:translateY(-1px)} .btn .arw{font-family:var(--mono);transition:transform .2s var(--ease)} .btn:hover .arw{transform:translateX(3px)}
+.btn-primary{background:var(--accent-ink);color:#fff} .btn-primary:hover{background:var(--accent-ink-d)}
+.btn-ghost{border-color:var(--tint-2);color:var(--accent-ink)} .btn-ghost:hover{background:var(--tint);border-color:var(--accent-ink)}
+.btn-primary-light{background:var(--accent-lt);color:var(--deep)} .btn-primary-light:hover{background:var(--tint)}
+.btn-ghost-light{border-color:oklch(0.98 0.01 var(--Hn)/.4);color:#fff} .btn-ghost-light:hover{background:oklch(0.98 0.01 var(--Hn)/.1)}
+/* nav: opaque by rule (no translucency, no blur); markup is emitted by scaffold.mjs from page.json */
+.site-nav{position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:1px solid var(--line);transition:box-shadow .3s var(--ease)}
+.site-nav.scrolled{box-shadow:0 6px 24px oklch(0.3 0.02 var(--Hn)/.07)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.nav-brand{display:flex;align-items:center;gap:12px;min-height:44px;min-width:0}
+.nav-logo{display:flex;align-items:center;flex:none}
+.nav-logo img{height:26px;width:auto}
+.nav-name{font-family:var(--serif);font-size:1.2rem;line-height:1.1;color:var(--ink)}
+.nav-tick{font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:var(--text-mid);border:1px solid var(--line);border-radius:5px;padding:4px 8px}
+.nav-links{display:flex;align-items:center;gap:24px;list-style:none}
+.nav-links a:not(.btn){font-size:.86rem;font-weight:500;color:var(--text-mid);transition:color .2s var(--ease)}
+.nav-links a:not(.btn):hover{color:var(--accent-ink)}
+.nav-links a.active{color:var(--ink);text-decoration:underline;text-underline-offset:7px;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+.nav-burger{display:none;flex-direction:column;gap:5px;width:44px;height:44px;align-items:center;justify-content:center;background:none;border:none}
+.nav-burger span{width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s var(--ease),opacity .2s}
+.nav-burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* bands: FLAT FILLS, the floor only; page/surface.css must override them (verify FAILs flat pages) */
+main{display:block;overflow-x:clip}   /* a translated reveal or wide motif can never widen the page */
+main>section{padding:clamp(56px,8vw,104px) 0}
+.sec-white{background:var(--paper)} .sec-tint{background:var(--tint)}
+.sec-dark{background:var(--deep);color:oklch(0.9 0.008 var(--Hn))}
+.sec-dark h1,.sec-dark h2,.sec-dark h3{color:#fff} .sec-dark .eyebrow{color:var(--accent-lt)} .sec-dark .eyebrow::before{background:var(--accent)}
+.sec-dark .lead{color:oklch(0.86 0.01 var(--Hn))}
+.sec-head{max-width:660px;margin-bottom:clamp(36px,5vw,56px)} .sec-head p{margin-top:14px}
+/* data sits on its own plate: table.fin cells are transparent, never paint a band behind figures */
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table.fin{width:100%;border-collapse:collapse;min-width:540px;font-size:.92rem}
+table.fin caption{text-align:left;font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--text-mid);padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card)}
+table.fin th,table.fin td{text-align:left;padding:14px 20px;border-bottom:1px solid var(--line)}
+table.fin tbody tr:last-child td{border-bottom:none}
+table.fin td.num{font-family:var(--mono);text-align:right;color:var(--ink);font-weight:500}
+table.fin thead th{font-weight:700;color:var(--ink);background:var(--card)}
+footer{background:var(--deep);color:oklch(0.76 0.008 var(--Hn));padding:56px 0 28px}
+.fls{padding:32px 0 0;font-size:.78rem;line-height:1.7;color:oklch(0.68 0.008 var(--Hn));max-width:98ch} .fls b{color:oklch(0.85 0.01 var(--Hn))}
+.fls a{color:inherit;text-decoration:underline} .fls+.fls{padding-top:14px}
+.market-note{padding-top:18px;margin-top:18px;border-top:1px solid var(--line-d);font-size:.72rem;line-height:1.7;color:oklch(0.68 0.008 var(--Hn))}
+/* reveal: hidden only once motion.js has set html.js, so no-JS and JS failure show everything.
+   Direction variants set --reveal-from (components/motion-extra.css); stagger with style="--d:.08s". */
+.reveal{transition:opacity .65s var(--ease),transform .65s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal:not(.in){opacity:0;transform:var(--reveal-from,translateY(20px))}
+/* motif pause: motion.js toggles .paused on #hero-motif off-screen, in a hidden tab, or via [data-motif-toggle] */
+.paused,.paused::before,.paused::after,.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+@media (max-width:900px){
+  .nav-burger{display:flex}
+  .nav-links{position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:2px;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 22px 20px;opacity:0;transform:translateY(-10px);visibility:hidden;pointer-events:none;transition:opacity .28s var(--ease),transform .28s var(--ease),visibility .28s;box-shadow:0 16px 30px oklch(0.3 0.02 var(--Hn)/.08)}
+  .nav-links.open{opacity:1;transform:none;visibility:visible;pointer-events:auto}
+  .nav-links li{width:100%} .nav-links a:not(.btn){display:block;padding:12px 0} .nav-links .btn{margin-top:10px;display:inline-flex}
+}
+@media (max-width:768px){ .footer-links a,.contact-col a{min-height:44px;display:flex;align-items:center} }   /* 44px tap targets; (0,1,1) so layer.css can restyle */
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important}
+  .reveal{transition:none} .js .reveal:not(.in){opacity:1;transform:none}
+  .btn:hover{transform:none} [class*="motif"]{animation:none!important} [data-motif-toggle]{display:none}
+}
+/* print (D12): decoration off, every reveal shown, dark bands re-inked dark-on-white (backgrounds may not print).
+   A custom dark band must carry .sec-dark so this, its focus ring and its heading colour all apply. */
+@media print{
+  *,*::before,*::after{background-image:none!important;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  .site-nav{position:static} .nav-burger,.skip-link,[data-motif-toggle]{display:none!important}
+  .js .reveal:not(.in){opacity:1!important;transform:none!important}
+  .sec-dark,.sec-dark *,.hero,.hero *,.snapshot,.snapshot *,footer,footer *{background-color:transparent!important;color:#111!important;border-color:#bbb!important}
+  .sec-white,.sec-tint,.sec-dark,footer{background-color:#fff!important;border-top:1px solid #bbb}
+  .btn{background:transparent!important;color:#111!important;border-color:#111!important}
+  .table-scroll{overflow:visible;background:#fff!important}
+  main>section{padding:28px 0}
+}
+/* forced colors: the UA repaints every band to Canvas, so bands get a system seam instead */
+@media (forced-colors:active){
+  .sec-white,.sec-tint,.sec-dark,footer{background-image:none;border-top:1px solid CanvasText}
+  .btn{border-color:ButtonText}
+  .nav-burger span{forced-color-adjust:none;background:CanvasText}
+  .table-scroll{border-color:CanvasText}
+}
+/* mc:nav (computed: the listing chip stops fitting beside logo + burger) */
+@media (max-width:339px){.nav-tick{display:none}}
+/* mc:layer */
+/* BeyondSpring visible layer: full-bleed-split. Gelasio display (the bracketed serif of the wordmark),
+   IBM Plex Sans text as on beyondspringpharma.com, Geist Mono for figures and folios.
+   Full palette from the logo: leaf green (surface, fills), wordmark blue (evidence, DUBLIN-4 West),
+   trunk taupe (cream stock). Bands are halves edge to edge; text sits against the seam. */
+
+:root{
+  --cream:oklch(0.962 0.017 76.2);
+  --blue-deep:oklch(0.25 0.07 248.7);
+  --dot-green:oklch(0.60 0.150 137.1); /* the leaf green darkened for >= 3:1 as a graphic on cream */
+}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.015em}
+h2{font-size:clamp(1.9rem,3.3vw,2.75rem);line-height:1.1;text-wrap:balance}
+h3{font-size:1.18rem;line-height:1.25;margin:0 0 6px}
+.sec-dark h2{color:#fff}
+p{margin:0 0 16px}
+sup.fn{font-size:.62em;line-height:0;vertical-align:super;margin-left:1px}
+sup.fn a{font-family:var(--mono);font-weight:500;color:var(--accent-ink);padding:0 1px}
+sup.fn a:hover{text-decoration:underline}
+.sec-dark sup.fn a,footer sup.fn a{color:var(--accent-lt)}
+.field-green sup.fn a{color:var(--deep-2)}
+
+/* ---------- the split band ---------- */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0;min-height:min(86vh,820px)}
+.half{position:relative;min-width:0}
+.half-text{display:flex;align-items:center}
+.half-in{width:100%;max-width:560px;padding:clamp(56px,8vw,104px) clamp(24px,4vw,60px)}
+.split>.half:first-child .half-in{margin-left:auto}
+.split>.half:last-child .half-in{margin-right:auto}
+.half.photo{margin:0;overflow:hidden;background:var(--deep-2)}
+.half.photo img{width:100%;height:100%;object-fit:cover}
+.half.photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 22px 16px;font:400 .74rem/1.5 var(--mono);letter-spacing:.02em;color:oklch(0.97 0.01 220);background:linear-gradient(to top,oklch(0.16 0.04 230 / .82),oklch(0.16 0.04 230 / 0))}
+
+/* ---------- hero ---------- */
+.hero{min-height:min(88vh,800px)}
+.hero .half-text{color:oklch(0.9 0.02 137.1)}
+.hero .eyebrow{color:var(--accent-lt)}
+.hero h1{color:#fff;font-size:clamp(2.4rem,4.3vw,3.85rem);line-height:1.03;margin:0 0 22px;max-width:17ch}
+.hero .lead{color:oklch(0.88 0.02 137.1);font-size:clamp(1.02rem,1.25vw,1.12rem);margin:0 0 28px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:38px}
+.btn-light{background:var(--accent-lt);color:var(--deep-2)} .btn-light:hover{background:#fff}
+.proofs{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px;border-top:1px solid var(--line-d);padding-top:24px}
+.proofs li{display:flex;flex-direction:column;gap:4px}
+.proofs b{font-family:var(--serif);font-weight:600;font-size:1.6rem;line-height:1.1;color:var(--accent-lt)}
+.proofs span{font-size:.86rem;line-height:1.45;color:oklch(0.84 0.02 137.1)}
+.hero .photo img{object-position:46% 50%}
+.motif-drift{transform-origin:58% 50%;animation:motif-drift 28s ease-in-out infinite alternate}
+@keyframes motif-drift{to{transform:scale(1.07) translateX(-1.4%)}}
+#hero-motif.paused .motif-drift{animation-play-state:paused}
+
+/* ---------- mechanism ---------- */
+#plinabulin .photo img{object-position:62% 50%}
+.steps{list-style:none;counter-reset:st;margin:8px 0 0;display:grid;gap:18px}
+.steps li{counter-increment:st;position:relative;padding:0 0 0 58px;line-height:1.55}
+.steps li::before{content:counter(st,decimal-leading-zero);position:absolute;left:0;top:-2px;font:500 .9rem/1 var(--mono);color:var(--accent-ink);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--tint);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.steps b{color:var(--ink);display:block;margin-bottom:2px}
+
+/* ---------- evidence (the water band: wordmark blue) ---------- */
+.ev-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}
+.evidence p{color:oklch(0.88 0.015 248.7)}
+.evidence .eyebrow{color:var(--accent-lt)}
+.ev-big{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;margin:26px 0 24px;padding:22px 0;border-block:1px solid var(--line-d)}
+.big{font-family:var(--serif);font-weight:600;font-size:clamp(4.2rem,8vw,6.6rem);line-height:.9;color:var(--accent-lt);letter-spacing:-.03em}
+.big-l{font-size:.95rem;line-height:1.5;color:oklch(0.9 0.015 248.7)}
+.ev-303{font-size:.95rem}
+.ev-chart{margin:0}
+.ev-chart svg{width:100%;height:auto;overflow:visible}
+.grid-l line{stroke:oklch(1 0 0 / .16);stroke-width:1}
+.grid-l text{fill:oklch(0.82 0.02 248.7);font:400 17px var(--mono)}
+.b-d{fill:oklch(0.74 0.025 248.7)}
+.b-dp{fill:var(--accent)}
+.vals text{fill:#fff;font:600 20px var(--serif);text-anchor:middle}
+.cats text{fill:oklch(0.9 0.015 248.7);font:500 18px var(--sans);text-anchor:middle}
+.ev-chart figcaption{margin-top:14px;font:400 .8rem/1.6 var(--mono);color:oklch(0.84 0.02 248.7)}
+.key{display:inline-block;width:11px;height:11px;border-radius:2px;margin:0 6px -1px 0;vertical-align:baseline}
+.key-d{background:oklch(0.74 0.025 248.7)} .key-dp{background:var(--accent);margin-left:10px}
+
+/* ---------- DUBLIN-4: the enrolment field ---------- */
+.d4-head{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:end;margin-bottom:clamp(32px,4vw,48px)}
+.d4-head h2{margin:0}
+.d4-head p{margin:0;color:var(--text)}
+.d4-field{margin:0}
+.d4-svg{width:100%;height:auto}
+.d4-svg .cn circle{fill:var(--dot-green)}
+.d4-svg .w circle{fill:var(--accent-2)}
+.d4-wave{fill:none;stroke:var(--accent-2);stroke-width:3;stroke-linecap:round;opacity:.55}
+/* a glint runs across the columns once the field is revealed; base state is fully visible, no fill mode */
+.reveal.in .motif-col{animation:motif-glint 1.1s var(--ease);animation-delay:calc(var(--c) * 40ms)}
+@keyframes motif-glint{40%{opacity:.45}}
+.d4-legend{display:flex;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;margin-top:14px;font:400 .84rem/1.5 var(--mono);color:var(--text-mid)}
+.d4-legend .key{width:12px;height:12px;border-radius:50%}
+.key-cn{background:var(--dot-green)} .key-w{background:var(--accent-2)}
+.d4-facts{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:clamp(32px,4vw,48px)}
+.d4-facts li{border-top:2px solid var(--accent-3);padding-top:14px;display:flex;flex-direction:column;gap:4px}
+.d4-facts b{font-family:var(--serif);font-size:1.5rem;line-height:1.15;color:var(--ink)}
+.d4-facts span{font-size:.92rem;color:var(--text-mid)}
+
+/* ---------- pipeline + SEED field ---------- */
+.pipe-band{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);min-height:0}
+.half-in.wide{max-width:760px}
+.pipe-band .half-in{padding-block:clamp(56px,6vw,76px)}
+.pipe{margin-top:22px}
+.pipe-scale,.pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 7.6rem;gap:16px;align-items:center}
+.pipe-scale{font:500 .7rem/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text-mid);padding-bottom:10px;border-bottom:1px solid var(--line)}
+.pipe-scale .sc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.pipe-scale .sc i{font-style:normal;white-space:nowrap}
+.pr{padding:13px 0;border-bottom:1px solid var(--line)}
+.pr p{margin:0;display:flex;flex-direction:column;line-height:1.3}
+.pr p b{color:var(--ink);font-weight:600}
+.pr p span{font-size:.82rem;color:var(--text-mid)}
+.track{height:14px;border-radius:7px;background:repeating-linear-gradient(90deg,var(--tint) 0 calc(25% - 2px),var(--paper) calc(25% - 2px) 25%)}
+.track i{display:block;height:100%;width:calc(var(--s) * 25%);border-radius:7px;background-color:var(--accent-2);background-image:linear-gradient(90deg,var(--accent-2-ink),var(--accent-2))}
+.track i.plan{background:oklch(0.528 0.122 248.7 / .14);box-shadow:inset 0 0 0 2px var(--accent-2);background-image:repeating-linear-gradient(135deg,oklch(0.528 0.122 248.7 / .35) 0 4px,transparent 4px 9px)}
+.pr em{font:500 .76rem/1.3 var(--mono);font-style:normal;color:var(--accent-2-ink)}
+.field-green{background-color:var(--accent);color:var(--deep-2);display:flex;align-items:center}
+.field-green .eyebrow{color:var(--deep-2)} .field-green .eyebrow::before{background:#fff}
+.seed-big{font-family:var(--serif);font-weight:600;font-size:clamp(4.4rem,7.4vw,6.4rem);line-height:.9;letter-spacing:-.03em;margin:4px 0 14px;color:var(--deep-2)}
+.seed-l{font-weight:600;font-size:1.04rem;line-height:1.45}
+.field-green p{color:var(--deep-2)}
+
+/* ---------- team ---------- */
+.team{min-height:0}
+.people{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:center;padding:clamp(48px,5.5vw,68px) clamp(20px,3vw,40px);max-width:640px;margin-left:auto;width:100%}
+.person{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.person:hover{transform:translateY(-3px);box-shadow:0 14px 30px oklch(0.3 0.04 137.1 / .1)}
+.person{display:grid;grid-template-columns:120px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:20px}
+.person img{grid-row:1/4;width:100%;height:100%;min-height:136px;object-fit:cover;object-position:50% 18%}
+.person h3{margin:18px 18px 2px 0}
+.person .role{margin:0 18px 8px 0;font:500 .74rem/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--accent-ink)}
+.person p:last-child{margin:0 18px 16px 0;font-size:.88rem;line-height:1.45;color:var(--text-mid)}
+.tlink{font-weight:600;color:var(--accent-ink);border-bottom:1.5px solid var(--accent);padding-bottom:2px;display:inline-flex;min-height:44px;align-items:center}
+
+/* ---------- investors ---------- */
+.investors .eyebrow{color:var(--accent-lt)}
+.investors{padding-block:clamp(56px,5vw,64px) clamp(48px,5vw,72px)}
+.inv-head{margin-bottom:clamp(24px,2.6vw,32px)}
+.inv-head h2{margin:0;max-width:none;font-size:clamp(2rem,3.3vw,2.85rem)}
+.inv-cta{display:flex;flex-direction:column;align-items:stretch;gap:12px;margin:6px 0 30px}
+.inv-cta .btn{justify-content:center}
+.snap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding:26px 0;border-block:1px solid var(--line-d);margin-bottom:clamp(32px,4vw,48px)}
+.snap dt{font:500 .7rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-lt)}
+.snap dd{font-family:var(--serif);font-weight:600;font-size:clamp(1.7rem,2.6vw,2.3rem);color:#fff;margin:8px 0 4px;line-height:1.05}
+.snap span{font-size:.82rem;color:oklch(0.8 0.02 137.1)}
+.inv-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.investors h3{color:#fff;font-size:1.1rem;margin:0 0 14px}
+.tl{list-style:none}
+.tl li{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--line-d)}
+.tl time{font:500 .78rem/1.6 var(--mono);color:var(--accent-lt)}
+.tl a{color:oklch(0.94 0.012 137.1);line-height:1.45;transition:color .2s var(--ease)}
+.tl a:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--accent)}
+.contact p{color:oklch(0.86 0.015 137.1)}
+.contact a:not(.btn){color:#fff;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+.contact h3+p{margin-bottom:12px}
+.contact h3:not(:first-child){margin-top:22px}
+
+/* ---------- footer ---------- */
+footer{background:var(--deep-2)}
+.foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 40px;padding-bottom:28px;border-bottom:1px solid var(--line-d)}
+.foot-logo{width:180px;height:auto}
+.footer-links{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0}
+.footer-links a{color:oklch(0.88 0.015 137.1);font-size:.86rem;text-decoration:underline;text-decoration-color:oklch(0.86 0.124 137.1 / .5);text-underline-offset:4px}
+.sources-wrap{padding-top:26px}
+.sources-h{font:500 .72rem/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent-lt);margin:0 0 10px}
+.sources{padding-left:22px;font-size:.78rem;line-height:1.6;color:oklch(0.74 0.012 137.1);display:grid;gap:4px;max-width:110ch}
+.sources a{color:oklch(0.9 0.015 137.1);text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .pipe-band{grid-template-columns:1fr}
+  .pipe-band .half-in{margin-inline:auto!important}
+}
+@media (max-width:900px){
+  .split{grid-template-columns:1fr;min-height:0}
+  .split>.half .half-in{margin-inline:auto!important;max-width:640px}
+  .half.photo{order:-1;aspect-ratio:3/2;max-height:340px}
+  .hero .half.photo{max-height:260px}
+  .ev-grid,.d4-head,.inv-grid,.inv-head{grid-template-columns:minmax(0,1fr)}
+  .d4-facts{grid-template-columns:1fr;gap:18px}
+  .snap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .people{max-width:640px;margin-inline:auto;order:2;padding-top:0}
+  .team .half-text{order:1}
+  .field-green .half-in{margin-inline:auto}
+}
+@media (max-width:640px){
+  .proofs{grid-template-columns:1fr 1fr;gap:16px}
+  .pipe-scale{display:none}
+  .pr{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
+  .pr p{grid-column:1/-1}
+  .tl li{grid-template-columns:1fr;gap:2px}
+  .people{gap:12px;padding-inline:16px}
+  .person{grid-template-columns:104px minmax(0,1fr);column-gap:14px}
+  .person img{min-height:140px}
+  .person h3{font-size:1.02rem;margin:14px 12px 2px 0}
+  .person .role{margin:0 12px 6px 0}
+  .person p:last-child{margin:0 12px 14px 0}
+  .d4-legend{font-size:.8rem}
+  .snap{gap:18px}
+}
+@media print{
+  .hero .half-text,.evidence,.investors,.field-green{background:#fff!important;color:#000!important}
+  .hero .half-text *,.evidence *,.investors *,.field-green *{color:#000!important}
+}
+
+/* bolder: the signature number carries the leaf ink, one step heavier */
+.d4-n{color:var(--accent-ink);font-weight:700}
+/* mc:surface */
+/* Surface system, derived from the signature: the DUBLIN-4 field is a 30px module of dots (34 x 13).
+   Every band is printed on that 30px module, in the polarity its stock needs (ir-build.md 5a):
+   white stock   - head wash on top, then green trim hairlines 11px inside each edge (ink last, under).
+   tinted stock  - BLIND WHITE dots on the 30px module (team) - white raises contrast on a tint.
+   cream stock   - the trunk-taupe cream with BLIND WHITE row rules on the 30px module (DUBLIN-4 rows).
+   dark stocks   - forest green (hero, investors) and wordmark blue (evidence), negative dots or rules.
+   The leaf-green SEED field carries a white sheen only. No pattern sits behind a table. */
+
+:root{
+  --sheet-edge:oklch(0.46 0.139 137.1 / 0.26);
+  --blind:oklch(1 0 0 / 0.55);
+  --blind-k:oklch(1 0 0 / 0.85);
+  --sheet-neg:oklch(0.98 0.02 137.1 / 0.06);
+}
+
+/* --- white stock: wash first (on top), ink last (under) --- */
+.sec-white{
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(to bottom,var(--tint) 0,oklch(0.99 0.004 137.1 / 0) 240px),
+    linear-gradient(var(--sheet-edge),var(--sheet-edge)),
+    linear-gradient(var(--sheet-edge),var(--sheet-edge));
+  background-size:100% 100%,1px 100%,1px 100%;
+  background-position:0 0,11px 0,calc(100% - 11px) 0;
+  background-repeat:no-repeat}
+
+/* --- tinted stock (team): blind white dots on the 30px module --- */
+.sec-tint{
+  background-color:var(--tint);
+  background-image:
+    linear-gradient(to bottom,oklch(1 0 0 / .5) 0,oklch(1 0 0 / 0) 200px),
+    radial-gradient(circle at 15px 15px,var(--blind-k) 0 1.6px,transparent 2.2px);
+  background-size:100% 100%,30px 30px;
+  background-position:0 0,calc(50% + 15px) 0}
+
+/* --- cream stock (DUBLIN-4): blind white row rules on the 30px module, a white sheen at the head --- */
+.sec-cream{
+  background-color:var(--cream);
+  background-image:
+    radial-gradient(70% 60% at 50% 0,oklch(1 0 0 / .6),transparent 70%),
+    linear-gradient(to bottom,var(--blind) 0 1px,transparent 1px);
+  background-size:100% 100%,100% 30px;
+  background-position:0 0,0 0}
+
+/* --- hero text half: forest green, a blue water field low left, negative dots --- */
+.hero .half-text{
+  background-color:var(--deep);
+  background-image:
+    radial-gradient(60% 50% at 0 100%,oklch(0.36 0.09 248.7 / .55),transparent 70%),
+    radial-gradient(50% 60% at 100% 0,oklch(0.42 0.12 137.1 / .35),transparent 70%),
+    radial-gradient(circle at 15px 15px,var(--sheet-neg) 0 1.4px,transparent 2px);
+  background-size:100% 100%,100% 100%,30px 30px}
+
+/* --- evidence: the wordmark blue, negative ruling on the 30px module --- */
+.evidence.sec-dark{
+  background-color:var(--blue-deep);
+  background-image:
+    radial-gradient(55% 70% at 85% 30%,oklch(0.42 0.1 248.7 / .45),transparent 70%),
+    linear-gradient(to bottom,oklch(0.98 0.02 248.7 / .05) 0 1px,transparent 1px);
+  background-size:100% 100%,100% 30px}
+
+/* --- investors: deepest forest, a green bloom behind the snapshot, negative dots --- */
+.investors.sec-dark{
+  background-color:var(--deep-2);
+  background-image:
+    radial-gradient(60% 40% at 20% 0,oklch(0.36 0.1 137.1 / .5),transparent 70%),
+    radial-gradient(circle at 15px 15px,var(--sheet-neg) 0 1.4px,transparent 2px);
+  background-size:100% 100%,30px 30px}
+
+/* --- SEED field: the real leaf green with a white sheen --- */
+.field-green{
+  background-image:
+    radial-gradient(80% 60% at 100% 0,oklch(1 0 0 / .22),transparent 70%),
+    linear-gradient(to top,oklch(0.6 0.15 137.1 / .35),transparent 60%)}
+
+.table-scroll{background:var(--card)}
+@media print{ .sec-white,.sec-tint,.sec-cream,.sec-dark,.hero .half-text,.field-green{background-image:none} }
+@media (forced-colors:active){ /* background-image is dropped; flat background-color fills carry each band */ }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="concept-note">Independent design concept. Not affiliated with BeyondSpring Inc. Official investor relations: <a href="https://beyondspringpharma.com/investors/" target="_blank" rel="noopener">beyondspringpharma.com</a></div>
+
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="nav-brand" href="#hero"><span class="nav-logo"><img src="img/logo.svg" alt="BeyondSpring Pharmaceuticals" width="148" height="40"></span><span class="nav-tick">Nasdaq: BYSI</span></a>
+    <nav aria-label="Primary">
+      <button class="nav-burger" id="nav-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#plinabulin">Plinabulin</a></li>
+        <li><a href="#evidence">Evidence</a></li>
+        <li><a href="#dublin-4">DUBLIN-4</a></li>
+        <li><a href="#pipeline">Pipeline</a></li>
+        <li><a href="#investors">Investors</a></li>
+        <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001677940&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC filings</a></li>
+        <li><a class="btn btn-primary" href="https://beyondspringpharma.com/wp-content/uploads/2026/12/BeyondSpring-Corporate-Presentation-December-2-2026.pdf?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=beyondspring-ir-2026-12&amp;utm_content=nav" target="_blank" rel="noopener">Presentation <span class="arw" aria-hidden="true">-&gt;</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section id="hero" class="hero sec-dark split">
+  <div class="half half-text">
+    <div class="half-in">
+      <p class="eyebrow reveal">Nasdaq: BYSI &middot; Clinical-stage oncology</p>
+      <h1 class="reveal" style="--d:.06s">Turning the tide in lung cancer after immunotherapy</h1>
+      <p class="lead reveal" style="--d:.12s">Plinabulin is a first-in-class GEF-H1 agonist. The global Phase 3 DUBLIN-4 trial tests it with docetaxel in non-squamous lung cancer that has progressed after checkpoint-inhibitor therapy, the population for which the FDA granted Fast Track designation in September 2026.<sup class="fn"><a href="#fn-1" id="fr-1">1</a></sup></p>
+      <div class="hero-cta reveal" style="--d:.18s">
+        <a class="btn btn-light" href="https://beyondspringpharma.com/wp-content/uploads/2026/12/BeyondSpring-Corporate-Presentation-December-2-2026.pdf?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=beyondspring-ir-2026-12&amp;utm_content=hero" target="_blank" rel="noopener">View Investor Presentation <span class="arw" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-ghost-light" href="https://beyondspringpharma.com/investors/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=beyondspring-ir-2026-12&amp;utm_content=hero" target="_blank" rel="noopener">Explore Quarterly Results</a>
+      </div>
+      <ul class="proofs reveal" style="--d:.24s">
+        <li><b>Fast Track</b><span>FDA designation for Plinabulin plus docetaxel in post-ICI non-squamous NSCLC, Sep 2026</span></li>
+        <li><b>700+</b><span>cancer patients treated with Plinabulin across clinical programs</span></li>
+        <li><b>OS met</b><span>primary endpoint of the Phase 3 DUBLIN-3 trial, <i>The Lancet Respiratory Medicine</i>, 2024<sup class="fn"><a href="#fn-3">3</a></sup></span></li>
+        <li><b>442</b><span>patients planned in the global Phase 3 DUBLIN-4 trial</span></li>
+      </ul>
+    </div>
+  </div>
+  <figure class="half photo" id="hero-motif">
+    <img class="motif-drift" src="img/moa-microtubule.jpg" width="1920" height="1080" alt="Rendering of a microtubule built from tubulin, the structure Plinabulin binds, from BeyondSpring's mechanism-of-action animation">
+    <figcaption>Microtubule rendering &middot; BeyondSpring mechanism-of-action animation</figcaption>
+  </figure>
+</section>
+
+<section id="plinabulin" class="sec-white split flip">
+  <figure class="half photo">
+    <img src="img/moa-plinabulin.jpg" width="780" height="1080" loading="lazy" alt="Rendering of the Plinabulin molecule from the company's mechanism-of-action animation">
+    <figcaption>Plinabulin, a selective immunomodulating microtubule-binding agent &middot; company animation</figcaption>
+  </figure>
+  <div class="half half-text">
+    <div class="half-in">
+      <p class="eyebrow reveal">How Plinabulin works</p>
+      <h2 class="reveal" style="--d:.05s">One molecule that activates the immune response and protects the bone marrow</h2>
+      <p class="reveal" style="--d:.1s">Plinabulin is a small molecule with what the company describes as dual immunomodulatory and neutropenia-mitigating activity. It has been tested in more than 12 clinical studies, from Phase 1 to Phase 3.<sup class="fn"><a href="#fn-3" id="fr-3">3</a></sup><sup class="fn"><a href="#fn-9" id="fr-9">9</a></sup></p>
+      <ol class="steps reveal" style="--d:.15s">
+        <li><b>Binds tubulin, reversibly.</b> Its unique, reversible binding to tubulin releases the immune signal GEF-H1 from microtubules.</li>
+        <li><b>Matures dendritic cells.</b> GEF-H1 activation promotes dendritic-cell maturation and T-cell priming, a mechanism the company targets at acquired resistance to checkpoint inhibitors.</li>
+        <li><b>Keeps chemotherapy on schedule.</b> It reduces chemotherapy-induced neutropenia, so patients can receive more docetaxel cycles at full dose intensity.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="evidence" class="sec-dark evidence">
+  <div class="wrap ev-grid">
+    <div class="ev-copy">
+      <p class="eyebrow reveal">Phase 3 evidence &middot; DUBLIN-3</p>
+      <h2 class="reveal" style="--d:.05s">A positive Phase 3 survival result is the foundation for DUBLIN-4</h2>
+      <p class="ev-big reveal" style="--d:.1s"><span class="big">0.72</span><span class="big-l">overall survival hazard ratio for Plinabulin plus docetaxel versus docetaxel alone in non-squamous patients (n=332, p=0.0078)<sup class="fn"><a href="#fn-1">1</a></sup></span></p>
+      <p class="reveal" style="--d:.15s">DUBLIN-3 randomized 559 patients with second- and third-line EGFR wild-type non-small cell lung cancer and met its overall survival primary endpoint. The combination also cut grade 4 neutropenia, measured on day 8 of each cycle, from 33.58% to 5.13% of patients (p&lt;0.0001).<sup class="fn"><a href="#fn-3">3</a></sup></p>
+      <p class="ev-303 reveal" style="--d:.2s">In the investigator-initiated Phase 2 Study 303 (n=47), patients whose disease had progressed after first-line checkpoint-inhibitor therapy received Plinabulin, docetaxel and pembrolizumab: a 58.0% two-year overall survival rate and a 7.0-month median progression-free survival at 28.8 months of median follow-up, presented at ASCO 2026.<sup class="fn"><a href="#fn-4" id="fr-4">4</a></sup></p>
+    </div>
+    <figure class="ev-chart reveal" style="--d:.1s" data-viz>
+      <svg viewBox="0 0 420 340" role="img" aria-labelledby="evc-t evc-d">
+        <title id="evc-t">DUBLIN-3 overall survival rates at 24 and 36 months</title>
+        <desc id="evc-d">All randomized patients, N=559. At 24 months, 22.13% of patients on docetaxel plus Plinabulin were alive versus 12.51% on docetaxel alone. At 36 months, 11.73% versus 5.27%.</desc>
+        <g class="grid-l" aria-hidden="true">
+          <line x1="20" y1="270" x2="400" y2="270"/>
+          <line x1="20" y1="180" x2="400" y2="180"/>
+          <line x1="20" y1="90" x2="400" y2="90"/>
+          <text x="20" y="172">10%</text><text x="20" y="82">20%</text>
+        </g>
+        <rect class="b-d" x="56" y="157.4" width="58" height="112.6"/>
+        <rect class="b-dp" x="122" y="70.8" width="58" height="199.2"/>
+        <rect class="b-d" x="246" y="222.6" width="58" height="47.4"/>
+        <rect class="b-dp" x="312" y="164.4" width="58" height="105.6"/>
+        <g class="vals" aria-hidden="true">
+          <text x="85" y="147">12.5%</text><text x="151" y="60">22.1%</text>
+          <text x="275" y="212">5.3%</text><text x="341" y="154">11.7%</text>
+        </g>
+        <g class="cats" aria-hidden="true">
+          <text x="118" y="300">24-month OS</text><text x="308" y="300">36-month OS</text>
+        </g>
+      </svg>
+      <figcaption><span class="key key-d"></span>Docetaxel <span class="key key-dp"></span>Docetaxel + Plinabulin &middot; DUBLIN-3, all randomized patients (N=559), <i>Lancet Respir Med</i> 2024, as shown in the company's December 2026 presentation<sup class="fn"><a href="#fn-3">3</a></sup></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="dublin-4" class="sec-cream d4">
+  <div class="wrap">
+    <div class="d4-head">
+      <div>
+        <p class="eyebrow reveal">DUBLIN-4 &middot; FDA Fast Track</p>
+        <h2 class="reveal" style="--d:.05s"><span class="d4-n">442</span> planned patients, one global Phase 3, half of it funded in China</h2>
+      </div>
+      <p class="reveal" style="--d:.1s">DUBLIN-4 randomizes patients 1:1 to Plinabulin plus docetaxel or docetaxel alone, with overall survival as the primary endpoint. Twelve Phase 3 trials against docetaxel in this setting, four of them with antibody-drug conjugates, have not shown an overall survival benefit. Under a September 2026 agreement, Biolin Investment supports the China portion of the trial, about 221 patients, and BeyondSpring receives the China data and keeps global rights to Plinabulin outside Greater China.<sup class="fn"><a href="#fn-1">1</a></sup><sup class="fn"><a href="#fn-2" id="fr-2">2</a></sup></p>
+    </div>
+    <figure class="d4-field reveal" data-viz>
+      <svg class="d4-svg" viewBox="0 0 1044 436" role="img" aria-labelledby="d4-t d4-d">
+      <title id="d4-t">DUBLIN-4 planned enrollment</title>
+      <desc id="d4-d">442 planned patients shown as 442 dots in a grid of 34 columns and 13 rows. The left 17 columns, 221 dots, are the approximately 221 patients at participating sites in China funded by Biolin; the right 17 columns are the approximately 221 patients in the United States and other regions.</desc>
+      <g class="motif-col cn" style="--c:0"><circle cx="15" cy="15" r="9"/><circle cx="15" cy="45" r="9"/><circle cx="15" cy="75" r="9"/><circle cx="15" cy="105" r="9"/><circle cx="15" cy="135" r="9"/><circle cx="15" cy="165" r="9"/><circle cx="15" cy="195" r="9"/><circle cx="15" cy="225" r="9"/><circle cx="15" cy="255" r="9"/><circle cx="15" cy="285" r="9"/><circle cx="15" cy="315" r="9"/><circle cx="15" cy="345" r="9"/><circle cx="15" cy="375" r="9"/></g>
+      <g class="motif-col cn" style="--c:1"><circle cx="45" cy="15" r="9"/><circle cx="45" cy="45" r="9"/><circle cx="45" cy="75" r="9"/><circle cx="45" cy="105" r="9"/><circle cx="45" cy="135" r="9"/><circle cx="45" cy="165" r="9"/><circle cx="45" cy="195" r="9"/><circle cx="45" cy="225" r="9"/><circle cx="45" cy="255" r="9"/><circle cx="45" cy="285" r="9"/><circle cx="45" cy="315" r="9"/><circle cx="45" cy="345" r="9"/><circle cx="45" cy="375" r="9"/></g>
+      <g class="motif-col cn" style="--c:2"><circle cx="75" cy="15" r="9"/><circle cx="75" cy="45" r="9"/><circle cx="75" cy="75" r="9"/><circle cx="75" cy="105" r="9"/><circle cx="75" cy="135" r="9"/><circle cx="75" cy="165" r="9"/><circle cx="75" cy="195" r="9"/><circle cx="75" cy="225" r="9"/><circle cx="75" cy="255" r="9"/><circle cx="75" cy="285" r="9"/><circle cx="75" cy="315" r="9"/><circle cx="75" cy="345" r="9"/><circle cx="75" cy="375" r="9"/></g>
+      <g class="motif-col cn" style="--c:3"><circle cx="105" cy="15" r="9"/><circle cx="105" cy="45" r="9"/><circle cx="105" cy="75" r="9"/><circle cx="105" cy="105" r="9"/><circle cx="105" cy="135" r="9"/><circle cx="105" cy="165" r="9"/><circle cx="105" cy="195" r="9"/><circle cx="105" cy="225" r="9"/><circle cx="105" cy="255" r="9"/><circle cx="105" cy="285" r="9"/><circle cx="105" cy="315" r="9"/><circle cx="105" cy="345" r="9"/><circle cx="105" cy="375" r="9"/></g>
+      <g class="motif-col cn" style="--c:4"><circle cx="135" cy="15" r="9"/><circle cx="135" cy="45" r="9"/><circle cx="135" cy="75" r="9"/><circle cx="135" cy="105" r="9"/><circle cx="135" cy="135" r="9"/><circle cx="135" cy="165" r="9"/><circle cx="135" cy="195" r="9"/><circle cx="135" cy="225" r="9"/><circle cx="135" cy="255" r="9"/><circle cx="135" cy="285" r="9"/><circle cx="135" cy="315" r="9"/><circle cx="135" cy="345" r="9"/><circle cx="135" cy="375" r="9"/></g>
+      <g class="motif-col cn" style="--c:5"><circle cx="165" cy="15" r="9"/><circle cx="165" cy="45" r="9"/><circle cx="165" cy="75" r="9"/><circle cx="165" cy="105" r="9"/><circle cx="165" cy="135" r="9"/><circle cx="165" cy="165" r="9"/><circle cx="165" cy="195" r="9"/><circle cx="165" cy="225" r="9"/><circle cx="165" cy="255" r="9"/><circle cx="165" cy="285" r="9"/><circle cx="165" cy="315" r="9"/><circle cx="165" cy="345" r="9"/><circle cx="165" cy="375" r="9"/></g>
+      <g class="motif-col cn" style="--c:6"><circle cx="195" cy="15" r="9"/><circle cx="195" cy="45" r="9"/><circle cx="195" cy="75" r="9"/><circle cx="195" cy="105" r="9"/><circle cx="195" cy="135" r="9"/><circle cx="195" cy="165" r="9"/><circle cx="195" cy="195" r="9"/><circle cx="195" cy="225" r="9"/><circle cx="195" cy="255" r="9"/><circle cx="195" cy="285" r="9"/><circle cx="195" cy="315" r="9"/><circle cx="195" cy="345" r="9"/><circle cx="195" cy="375" r="9"/></g>
+      <g class="motif-col cn" style="--c:7"><circle cx="225" cy="15" r="9"/><circle cx="225" cy="45" r="9"/><circle cx="225" cy="75" r="9"/><circle cx="225" cy="105" r="9"/><circle cx="225" cy="135" r="9"/><circle cx="225" cy="165" r="9"/><circle cx="225" cy="195" r="9"/><circle cx="225" cy="225" r="9"/><circle cx="225" cy="255" r="9"/><circle cx="225" cy="285" r="9"/><circle cx="225" cy="315" r="9"/><circle cx="225" cy="345" r="9"/><circle cx="225" cy="375" r="9"/></g>
+      <g class="motif-col cn" style="--c:8"><circle cx="255" cy="15" r="9"/><circle cx="255" cy="45" r="9"/><circle cx="255" cy="75" r="9"/><circle cx="255" cy="105" r="9"/><circle cx="255" cy="135" r="9"/><circle cx="255" cy="165" r="9"/><circle cx="255" cy="195" r="9"/><circle cx="255" cy="225" r="9"/><circle cx="255" cy="255" r="9"/><circle cx="255" cy="285" r="9"/><circle cx="255" cy="315" r="9"/><circle cx="255" cy="345" r="9"/><circle cx="255" cy="375" r="9"/></g>
+      <g class="motif-col cn" style="--c:9"><circle cx="285" cy="15" r="9"/><circle cx="285" cy="45" r="9"/><circle cx="285" cy="75" r="9"/><circle cx="285" cy="105" r="9"/><circle cx="285" cy="135" r="9"/><circle cx="285" cy="165" r="9"/><circle cx="285" cy="195" r="9"/><circle cx="285" cy="225" r="9"/><circle cx="285" cy="255" r="9"/><circle cx="285" cy="285" r="9"/><circle cx="285" cy="315" r="9"/><circle cx="285" cy="345" r="9"/><circle cx="285" cy="375" r="9"/></g>
+      <g class="motif-col cn" style="--c:10"><circle cx="315" cy="15" r="9"/><circle cx="315" cy="45" r="9"/><circle cx="315" cy="75" r="9"/><circle cx="315" cy="105" r="9"/><circle cx="315" cy="135" r="9"/><circle cx="315" cy="165" r="9"/><circle cx="315" cy="195" r="9"/><circle cx="315" cy="225" r="9"/><circle cx="315" cy="255" r="9"/><circle cx="315" cy="285" r="9"/><circle cx="315" cy="315" r="9"/><circle cx="315" cy="345" r="9"/><circle cx="315" cy="375" r="9"/></g>
+      <g class="motif-col cn" style="--c:11"><circle cx="345" cy="15" r="9"/><circle cx="345" cy="45" r="9"/><circle cx="345" cy="75" r="9"/><circle cx="345" cy="105" r="9"/><circle cx="345" cy="135" r="9"/><circle cx="345" cy="165" r="9"/><circle cx="345" cy="195" r="9"/><circle cx="345" cy="225" r="9"/><circle cx="345" cy="255" r="9"/><circle cx="345" cy="285" r="9"/><circle cx="345" cy="315" r="9"/><circle cx="345" cy="345" r="9"/><circle cx="345" cy="375" r="9"/></g>
+      <g class="motif-col cn" style="--c:12"><circle cx="375" cy="15" r="9"/><circle cx="375" cy="45" r="9"/><circle cx="375" cy="75" r="9"/><circle cx="375" cy="105" r="9"/><circle cx="375" cy="135" r="9"/><circle cx="375" cy="165" r="9"/><circle cx="375" cy="195" r="9"/><circle cx="375" cy="225" r="9"/><circle cx="375" cy="255" r="9"/><circle cx="375" cy="285" r="9"/><circle cx="375" cy="315" r="9"/><circle cx="375" cy="345" r="9"/><circle cx="375" cy="375" r="9"/></g>
+      <g class="motif-col cn" style="--c:13"><circle cx="405" cy="15" r="9"/><circle cx="405" cy="45" r="9"/><circle cx="405" cy="75" r="9"/><circle cx="405" cy="105" r="9"/><circle cx="405" cy="135" r="9"/><circle cx="405" cy="165" r="9"/><circle cx="405" cy="195" r="9"/><circle cx="405" cy="225" r="9"/><circle cx="405" cy="255" r="9"/><circle cx="405" cy="285" r="9"/><circle cx="405" cy="315" r="9"/><circle cx="405" cy="345" r="9"/><circle cx="405" cy="375" r="9"/></g>
+      <g class="motif-col cn" style="--c:14"><circle cx="435" cy="15" r="9"/><circle cx="435" cy="45" r="9"/><circle cx="435" cy="75" r="9"/><circle cx="435" cy="105" r="9"/><circle cx="435" cy="135" r="9"/><circle cx="435" cy="165" r="9"/><circle cx="435" cy="195" r="9"/><circle cx="435" cy="225" r="9"/><circle cx="435" cy="255" r="9"/><circle cx="435" cy="285" r="9"/><circle cx="435" cy="315" r="9"/><circle cx="435" cy="345" r="9"/><circle cx="435" cy="375" r="9"/></g>
+      <g class="motif-col cn" style="--c:15"><circle cx="465" cy="15" r="9"/><circle cx="465" cy="45" r="9"/><circle cx="465" cy="75" r="9"/><circle cx="465" cy="105" r="9"/><circle cx="465" cy="135" r="9"/><circle cx="465" cy="165" r="9"/><circle cx="465" cy="195" r="9"/><circle cx="465" cy="225" r="9"/><circle cx="465" cy="255" r="9"/><circle cx="465" cy="285" r="9"/><circle cx="465" cy="315" r="9"/><circle cx="465" cy="345" r="9"/><circle cx="465" cy="375" r="9"/></g>
+      <g class="motif-col cn" style="--c:16"><circle cx="495" cy="15" r="9"/><circle cx="495" cy="45" r="9"/><circle cx="495" cy="75" r="9"/><circle cx="495" cy="105" r="9"/><circle cx="495" cy="135" r="9"/><circle cx="495" cy="165" r="9"/><circle cx="495" cy="195" r="9"/><circle cx="495" cy="225" r="9"/><circle cx="495" cy="255" r="9"/><circle cx="495" cy="285" r="9"/><circle cx="495" cy="315" r="9"/><circle cx="495" cy="345" r="9"/><circle cx="495" cy="375" r="9"/></g>
+      <g class="motif-col w" style="--c:17"><circle cx="549" cy="15" r="9"/><circle cx="549" cy="45" r="9"/><circle cx="549" cy="75" r="9"/><circle cx="549" cy="105" r="9"/><circle cx="549" cy="135" r="9"/><circle cx="549" cy="165" r="9"/><circle cx="549" cy="195" r="9"/><circle cx="549" cy="225" r="9"/><circle cx="549" cy="255" r="9"/><circle cx="549" cy="285" r="9"/><circle cx="549" cy="315" r="9"/><circle cx="549" cy="345" r="9"/><circle cx="549" cy="375" r="9"/></g>
+      <g class="motif-col w" style="--c:18"><circle cx="579" cy="15" r="9"/><circle cx="579" cy="45" r="9"/><circle cx="579" cy="75" r="9"/><circle cx="579" cy="105" r="9"/><circle cx="579" cy="135" r="9"/><circle cx="579" cy="165" r="9"/><circle cx="579" cy="195" r="9"/><circle cx="579" cy="225" r="9"/><circle cx="579" cy="255" r="9"/><circle cx="579" cy="285" r="9"/><circle cx="579" cy="315" r="9"/><circle cx="579" cy="345" r="9"/><circle cx="579" cy="375" r="9"/></g>
+      <g class="motif-col w" style="--c:19"><circle cx="609" cy="15" r="9"/><circle cx="609" cy="45" r="9"/><circle cx="609" cy="75" r="9"/><circle cx="609" cy="105" r="9"/><circle cx="609" cy="135" r="9"/><circle cx="609" cy="165" r="9"/><circle cx="609" cy="195" r="9"/><circle cx="609" cy="225" r="9"/><circle cx="609" cy="255" r="9"/><circle cx="609" cy="285" r="9"/><circle cx="609" cy="315" r="9"/><circle cx="609" cy="345" r="9"/><circle cx="609" cy="375" r="9"/></g>
+      <g class="motif-col w" style="--c:20"><circle cx="639" cy="15" r="9"/><circle cx="639" cy="45" r="9"/><circle cx="639" cy="75" r="9"/><circle cx="639" cy="105" r="9"/><circle cx="639" cy="135" r="9"/><circle cx="639" cy="165" r="9"/><circle cx="639" cy="195" r="9"/><circle cx="639" cy="225" r="9"/><circle cx="639" cy="255" r="9"/><circle cx="639" cy="285" r="9"/><circle cx="639" cy="315" r="9"/><circle cx="639" cy="345" r="9"/><circle cx="639" cy="375" r="9"/></g>
+      <g class="motif-col w" style="--c:21"><circle cx="669" cy="15" r="9"/><circle cx="669" cy="45" r="9"/><circle cx="669" cy="75" r="9"/><circle cx="669" cy="105" r="9"/><circle cx="669" cy="135" r="9"/><circle cx="669" cy="165" r="9"/><circle cx="669" cy="195" r="9"/><circle cx="669" cy="225" r="9"/><circle cx="669" cy="255" r="9"/><circle cx="669" cy="285" r="9"/><circle cx="669" cy="315" r="9"/><circle cx="669" cy="345" r="9"/><circle cx="669" cy="375" r="9"/></g>
+      <g class="motif-col w" style="--c:22"><circle cx="699" cy="15" r="9"/><circle cx="699" cy="45" r="9"/><circle cx="699" cy="75" r="9"/><circle cx="699" cy="105" r="9"/><circle cx="699" cy="135" r="9"/><circle cx="699" cy="165" r="9"/><circle cx="699" cy="195" r="9"/><circle cx="699" cy="225" r="9"/><circle cx="699" cy="255" r="9"/><circle cx="699" cy="285" r="9"/><circle cx="699" cy="315" r="9"/><circle cx="699" cy="345" r="9"/><circle cx="699" cy="375" r="9"/></g>
+      <g class="motif-col w" style="--c:23"><circle cx="729" cy="15" r="9"/><circle cx="729" cy="45" r="9"/><circle cx="729" cy="75" r="9"/><circle cx="729" cy="105" r="9"/><circle cx="729" cy="135" r="9"/><circle cx="729" cy="165" r="9"/><circle cx="729" cy="195" r="9"/><circle cx="729" cy="225" r="9"/><circle cx="729" cy="255" r="9"/><circle cx="729" cy="285" r="9"/><circle cx="729" cy="315" r="9"/><circle cx="729" cy="345" r="9"/><circle cx="729" cy="375" r="9"/></g>
+      <g class="motif-col w" style="--c:24"><circle cx="759" cy="15" r="9"/><circle cx="759" cy="45" r="9"/><circle cx="759" cy="75" r="9"/><circle cx="759" cy="105" r="9"/><circle cx="759" cy="135" r="9"/><circle cx="759" cy="165" r="9"/><circle cx="759" cy="195" r="9"/><circle cx="759" cy="225" r="9"/><circle cx="759" cy="255" r="9"/><circle cx="759" cy="285" r="9"/><circle cx="759" cy="315" r="9"/><circle cx="759" cy="345" r="9"/><circle cx="759" cy="375" r="9"/></g>
+      <g class="motif-col w" style="--c:25"><circle cx="789" cy="15" r="9"/><circle cx="789" cy="45" r="9"/><circle cx="789" cy="75" r="9"/><circle cx="789" cy="105" r="9"/><circle cx="789" cy="135" r="9"/><circle cx="789" cy="165" r="9"/><circle cx="789" cy="195" r="9"/><circle cx="789" cy="225" r="9"/><circle cx="789" cy="255" r="9"/><circle cx="789" cy="285" r="9"/><circle cx="789" cy="315" r="9"/><circle cx="789" cy="345" r="9"/><circle cx="789" cy="375" r="9"/></g>
+      <g class="motif-col w" style="--c:26"><circle cx="819" cy="15" r="9"/><circle cx="819" cy="45" r="9"/><circle cx="819" cy="75" r="9"/><circle cx="819" cy="105" r="9"/><circle cx="819" cy="135" r="9"/><circle cx="819" cy="165" r="9"/><circle cx="819" cy="195" r="9"/><circle cx="819" cy="225" r="9"/><circle cx="819" cy="255" r="9"/><circle cx="819" cy="285" r="9"/><circle cx="819" cy="315" r="9"/><circle cx="819" cy="345" r="9"/><circle cx="819" cy="375" r="9"/></g>
+      <g class="motif-col w" style="--c:27"><circle cx="849" cy="15" r="9"/><circle cx="849" cy="45" r="9"/><circle cx="849" cy="75" r="9"/><circle cx="849" cy="105" r="9"/><circle cx="849" cy="135" r="9"/><circle cx="849" cy="165" r="9"/><circle cx="849" cy="195" r="9"/><circle cx="849" cy="225" r="9"/><circle cx="849" cy="255" r="9"/><circle cx="849" cy="285" r="9"/><circle cx="849" cy="315" r="9"/><circle cx="849" cy="345" r="9"/><circle cx="849" cy="375" r="9"/></g>
+      <g class="motif-col w" style="--c:28"><circle cx="879" cy="15" r="9"/><circle cx="879" cy="45" r="9"/><circle cx="879" cy="75" r="9"/><circle cx="879" cy="105" r="9"/><circle cx="879" cy="135" r="9"/><circle cx="879" cy="165" r="9"/><circle cx="879" cy="195" r="9"/><circle cx="879" cy="225" r="9"/><circle cx="879" cy="255" r="9"/><circle cx="879" cy="285" r="9"/><circle cx="879" cy="315" r="9"/><circle cx="879" cy="345" r="9"/><circle cx="879" cy="375" r="9"/></g>
+      <g class="motif-col w" style="--c:29"><circle cx="909" cy="15" r="9"/><circle cx="909" cy="45" r="9"/><circle cx="909" cy="75" r="9"/><circle cx="909" cy="105" r="9"/><circle cx="909" cy="135" r="9"/><circle cx="909" cy="165" r="9"/><circle cx="909" cy="195" r="9"/><circle cx="909" cy="225" r="9"/><circle cx="909" cy="255" r="9"/><circle cx="909" cy="285" r="9"/><circle cx="909" cy="315" r="9"/><circle cx="909" cy="345" r="9"/><circle cx="909" cy="375" r="9"/></g>
+      <g class="motif-col w" style="--c:30"><circle cx="939" cy="15" r="9"/><circle cx="939" cy="45" r="9"/><circle cx="939" cy="75" r="9"/><circle cx="939" cy="105" r="9"/><circle cx="939" cy="135" r="9"/><circle cx="939" cy="165" r="9"/><circle cx="939" cy="195" r="9"/><circle cx="939" cy="225" r="9"/><circle cx="939" cy="255" r="9"/><circle cx="939" cy="285" r="9"/><circle cx="939" cy="315" r="9"/><circle cx="939" cy="345" r="9"/><circle cx="939" cy="375" r="9"/></g>
+      <g class="motif-col w" style="--c:31"><circle cx="969" cy="15" r="9"/><circle cx="969" cy="45" r="9"/><circle cx="969" cy="75" r="9"/><circle cx="969" cy="105" r="9"/><circle cx="969" cy="135" r="9"/><circle cx="969" cy="165" r="9"/><circle cx="969" cy="195" r="9"/><circle cx="969" cy="225" r="9"/><circle cx="969" cy="255" r="9"/><circle cx="969" cy="285" r="9"/><circle cx="969" cy="315" r="9"/><circle cx="969" cy="345" r="9"/><circle cx="969" cy="375" r="9"/></g>
+      <g class="motif-col w" style="--c:32"><circle cx="999" cy="15" r="9"/><circle cx="999" cy="45" r="9"/><circle cx="999" cy="75" r="9"/><circle cx="999" cy="105" r="9"/><circle cx="999" cy="135" r="9"/><circle cx="999" cy="165" r="9"/><circle cx="999" cy="195" r="9"/><circle cx="999" cy="225" r="9"/><circle cx="999" cy="255" r="9"/><circle cx="999" cy="285" r="9"/><circle cx="999" cy="315" r="9"/><circle cx="999" cy="345" r="9"/><circle cx="999" cy="375" r="9"/></g>
+      <g class="motif-col w" style="--c:33"><circle cx="1029" cy="15" r="9"/><circle cx="1029" cy="45" r="9"/><circle cx="1029" cy="75" r="9"/><circle cx="1029" cy="105" r="9"/><circle cx="1029" cy="135" r="9"/><circle cx="1029" cy="165" r="9"/><circle cx="1029" cy="195" r="9"/><circle cx="1029" cy="225" r="9"/><circle cx="1029" cy="255" r="9"/><circle cx="1029" cy="285" r="9"/><circle cx="1029" cy="315" r="9"/><circle cx="1029" cy="345" r="9"/><circle cx="1029" cy="375" r="9"/></g>
+      <path class="d4-wave" aria-hidden="true" d="M0 414 C 125.28 400, 229.68 430, 354.96 414 S 522 400, 647.28 414 S 876.96 430, 1044 414" />
+      </svg>
+      <figcaption class="d4-legend"><span><i class="key key-cn"></i>About 221 patients at sites in China, funded by Biolin</span><span><i class="key key-w"></i>About 221 patients in the United States and other regions</span></figcaption>
+    </figure>
+    <ul class="d4-facts reveal">
+      <li><b>Overall survival</b><span>primary endpoint; PFS and ORR are secondary endpoints<sup class="fn"><a href="#fn-1">1</a></sup></span></li>
+      <li><b>221 PFS events</b><span>trigger the prespecified interim analysis, expected in 2028<sup class="fn"><a href="#fn-3">3</a></sup></span></li>
+      <li><b>~135,000</b><span>post-ICI non-squamous patients in the US and EU5, company estimate for 2037<sup class="fn"><a href="#fn-3">3</a></sup></span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="pipeline" class="sec-white split pipe-band">
+  <div class="half half-text pipe-half">
+    <div class="half-in wide">
+      <p class="eyebrow reveal">Pipeline</p>
+      <h2 class="reveal" style="--d:.05s">One drug, multiple clinical pipelines</h2>
+      <p class="reveal" style="--d:.08s">Composition-of-matter protection for Plinabulin runs through 2036 and is potentially extendable through 2041.<sup class="fn"><a href="#fn-3">3</a></sup></p>
+      <div class="pipe reveal" style="--d:.12s" data-viz role="list" aria-label="Plinabulin clinical programs by stage">
+        <div class="pipe-scale" aria-hidden="true"><span></span><span class="sc"><i>Preclin.</i><i>Phase 1</i><i>Phase 2</i><i>Phase 3</i></span><span></span></div>
+        <div class="pr" role="listitem" style="--s:4"><p><b>DUBLIN-4</b><span>Post-ICI non-squamous NSCLC &middot; + docetaxel</span></p><div class="track"><i class="plan"></i></div><em>Phase 3, start 2026-2027</em></div>
+        <div class="pr" role="listitem" style="--s:4"><p><b>DUBLIN-3</b><span>2L/3L NSCLC &middot; + docetaxel</span></p><div class="track"><i></i></div><em>Phase 3 completed</em></div>
+        <div class="pr" role="listitem" style="--s:4"><p><b>PROTECTIVE-1 &amp; -2</b><span>Neutropenia prevention</span></p><div class="track"><i></i></div><em>Phase 3 completed</em></div>
+        <div class="pr" role="listitem" style="--s:3"><p><b>Study 303</b><span>NSCLC after PD-1/L1 &middot; + pembrolizumab + docetaxel</span></p><div class="track"><i></i></div><em>Phase 2</em></div>
+        <div class="pr" role="listitem" style="--s:3"><p><b>Study 302</b><span>First-line extensive-stage SCLC</span></p><div class="track"><i></i></div><em>Phase 2</em></div>
+        <div class="pr" role="listitem" style="--s:2"><p><b>MD Anderson</b><span>Eight cancers after PD-1/L1 &middot; + radiation</span></p><div class="track"><i></i></div><em>Phase 1</em></div>
+        <div class="pr" role="listitem" style="--s:1"><p><b>ADC combinations</b><span>Breast cancer, NSCLC</span></p><div class="track"><i></i></div><em>Preclinical</em></div>
+      </div>
+    </div>
+  </div>
+  <aside class="half field-green" aria-labelledby="seed-h">
+    <div class="half-in">
+      <p class="eyebrow">Equity stake</p>
+      <p class="seed-big" id="seed-h">29.14%</p>
+      <p class="seed-l">of SEED Therapeutics on an as-converted basis, carried at $18.4M at September 30, 2026, with the right to designate two of SEED's seven directors<sup class="fn"><a href="#fn-5" id="fr-5">5</a></sup></p>
+      <p>SEED develops molecular-glue protein degraders and partners with Eli Lilly and Eisai. Its lead oncology asset, the RBM39 degrader ST-01156, dosed its first patient in January 2026.<sup class="fn"><a href="#fn-6" id="fr-6">6</a></sup></p>
+    </div>
+  </aside>
+</section>
+
+<section id="team" class="sec-tint split flip team">
+  <div class="half people reveal">
+    <article class="person"><img src="img/min-qiu.jpg" width="936" height="1024" loading="lazy" alt="Min Qiu"><h3>Min Qiu</h3><p class="role">Chief Executive Officer</p><p>10+ years in strategy, financing and business development at public companies and China Merchants Bank.</p></article>
+    <article class="person"><img src="img/june-lu.jpg" width="832" height="1024" loading="lazy" alt="June Lu, PhD"><h3>June Lu, PhD</h3><p class="role">Chief Scientific Officer</p><p>26 years of R&amp;D at Endocyte and Novartis in cancer, drug resistance, CAR-T and RLT.</p></article>
+    <article class="person"><img src="img/na-li.jpg" width="1024" height="1024" loading="lazy" alt="Na Li"><h3>Na Li</h3><p class="role">Chief Financial Officer</p><p>20+ years in FP&amp;A, treasury and financing at BeyondSpring and other public companies.</p></article>
+    <article class="person"><img src="img/lan-huang.jpg" width="739" height="1024" loading="lazy" alt="Lan Huang, PhD"><h3>Lan Huang, PhD</h3><p class="role">Co-founder &amp; Chairman</p><p>Biotech entrepreneur and MSKCC-trained scientist; also Chief Executive Officer of SEED Therapeutics.</p></article>
+  </div>
+  <div class="half half-text">
+    <div class="half-in">
+      <p class="eyebrow reveal">Leadership</p>
+      <h2 class="reveal" style="--d:.05s">Led by experienced oncology drug developers</h2>
+      <p class="reveal" style="--d:.1s">In July 2026 the company reorganized its leadership around one near-term objective: completing DUBLIN-4. The team has run two completed Phase 3 programs, and DUBLIN-3 know-how directly informs DUBLIN-4 execution.<sup class="fn"><a href="#fn-8" id="fr-8">8</a></sup><sup class="fn"><a href="#fn-3">3</a></sup></p>
+      <p class="reveal" style="--d:.15s">Its scientific advisers come from MD Anderson Cancer Center, Fox Chase Cancer Center, Baylor College of Medicine, University Hospital Basel, the Paul Scherrer Institute and Piedmont Cancer Institute.<sup class="fn"><a href="#fn-3">3</a></sup></p>
+      <p class="reveal" style="--d:.2s"><a class="tlink" href="https://beyondspringpharma.com/team/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=beyondspring-ir-2026-12&amp;utm_content=team" target="_blank" rel="noopener">Meet the full team <span aria-hidden="true">&rarr;</span></a><sup class="fn"><a href="#fn-10" id="fr-10">10</a></sup></p>
+    </div>
+  </div>
+</section>
+
+<section id="investors" class="sec-dark investors">
+  <div class="wrap">
+    <div class="inv-head">
+      <div>
+        <p class="eyebrow reveal">Investor information</p>
+        <h2 class="reveal" style="--d:.05s">Go deeper with the company's own materials</h2>
+      </div>
+    </div>
+    <dl class="snap reveal">
+      <div><dt>Equity investment in SEED</dt><dd>$18.4M</dd><span>carrying value, Sep 30, 2026<sup class="fn"><a href="#fn-5">5</a></sup></span></div>
+      <div><dt>Cash and cash equivalents</dt><dd>$0.58M</dd><span>Sep 30, 2026<sup class="fn"><a href="#fn-5">5</a></sup></span></div>
+      <div><dt>Net loss, continuing operations</dt><dd>$2.1M</dd><span>quarter ended Sep 30, 2026<sup class="fn"><a href="#fn-5">5</a></sup></span></div>
+      <div><dt>Ordinary shares outstanding</dt><dd>41,119,820</dd><span>Aug 24, 2026 record date<sup class="fn"><a href="#fn-7" id="fr-7">7</a></sup></span></div>
+    </dl>
+    <div class="inv-grid">
+      <div class="news reveal">
+        <h3>Recent news</h3>
+        <ol class="tl">
+          <li><time datetime="2026-11-25">Nov 25, 2026</time><a href="https://beyondspringpharma.com/beyondspring-to-participate-in-a-g-p-hosted-kol-fireside-chat-on-plinabulins-potential-to-resensitize-cancer-patients-to-pd-1-l1-inhibitors-and-dublin-4-study-in-post-ici-non-squamous-nsclc/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=beyondspring-ir-2026-12&amp;utm_content=news" target="_blank" rel="noopener">BeyondSpring to participate in A.G.P.-hosted KOL fireside chat on Plinabulin and the DUBLIN-4 study</a></li>
+          <li><time datetime="2026-11-13">Nov 13, 2026</time><a href="https://www.sec.gov/Archives/edgar/data/1677940/000117184326007431/exh_991.htm" target="_blank" rel="noopener">BeyondSpring reports third-quarter 2026 financial results and provides corporate update</a></li>
+          <li><time datetime="2026-09-29">Sep 29, 2026</time><a href="https://www.sec.gov/Archives/edgar/data/1677940/000117184326006273/exh_991.htm" target="_blank" rel="noopener">FDA Fast Track designation for Plinabulin in post-ICI non-squamous NSCLC and strategic transaction to advance DUBLIN-4</a></li>
+          <li><time datetime="2026-06-04">Jun 4, 2026</time><a href="https://www.sec.gov/Archives/edgar/data/1677940/000117184326003908/exh_991.htm" target="_blank" rel="noopener">Leadership transition to deliver focused execution on the confirmatory DUBLIN-4 program</a></li>
+          <li><time datetime="2026-06-02">Jun 2, 2026</time><a href="https://beyondspringpharma.com/beyondspring-presents-the-latest-update-of-a-phase-2-study-demonstrating-durable-clinical-benefit-of-pembrolizumab-plus-plinabulin-docetaxel-in-metastatic-nsclc-after-progression-on-first-line-immune/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=beyondspring-ir-2026-12&amp;utm_content=news" target="_blank" rel="noopener">Updated Phase 2 Study 303 data presented at the 2026 ASCO Annual Meeting</a></li>
+        </ol>
+      </div>
+      <div class="contact reveal" style="--d:.08s">
+        <div class="inv-cta">
+        <a class="btn btn-light" href="https://beyondspringpharma.com/wp-content/uploads/2026/12/BeyondSpring-Corporate-Presentation-December-2-2026.pdf?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=beyondspring-ir-2026-12&amp;utm_content=investors" target="_blank" rel="noopener">View Investor Presentation <span class="arw" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-ghost-light" href="https://beyondspringpharma.com/investors/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=beyondspring-ir-2026-12&amp;utm_content=investors" target="_blank" rel="noopener">Explore Quarterly Results</a>
+        <a class="btn btn-ghost-light" href="https://beyondspringpharma.com/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=beyondspring-ir-2026-12&amp;utm_content=alerts#wpcf7-f176-o1" target="_blank" rel="noopener">Join the company newsletter</a>
+        </div>
+        <h3>Investor contact</h3>
+        <p><a href="mailto:IR@beyondspringpharma.com">IR@beyondspringpharma.com</a></p>
+        <p>BeyondSpring Inc. &middot; Florham Park, NJ<br>Nasdaq: BYSI</p>
+        <h3>Filings</h3>
+        <p><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001677940&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">All SEC filings on EDGAR <span aria-hidden="true">&rarr;</span></a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+<div class="foot-top">
+  <img class="foot-logo" src="img/logo-white.svg" width="148" height="40" alt="BeyondSpring Pharmaceuticals">
+  <p class="footer-links"><a href="https://beyondspringpharma.com/investors/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=beyondspring-ir-2026-12&amp;utm_content=footer" target="_blank" rel="noopener">Official investor relations</a><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001677940&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC filings on EDGAR</a><a href="https://www.sec.gov/Archives/edgar/data/1677940/000117184326001908/bysi20251231_10k.htm" target="_blank" rel="noopener">2025 Form 10-K</a><a href="https://www.sec.gov/Archives/edgar/data/1677940/000117184326007435/bysi20260930_10q.htm" target="_blank" rel="noopener">Q3 2026 Form 10-Q</a><a href="https://beyondspringpharma.com/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=beyondspring-ir-2026-12&amp;utm_content=footer#wpcf7-f176-o1" target="_blank" rel="noopener">Newsletter</a></p>
+</div>
+<div class="sources-wrap">
+<p class="sources-h">Sources</p>
+<ol class="sources">
+  <li id="fn-1"><a href="https://www.sec.gov/Archives/edgar/data/1677940/000117184326006273/exh_991.htm" target="_blank" rel="noopener">Form 8-K filed Sep 29, 2026, Exhibit 99.1</a>: BeyondSpring Announces FDA Fast Track Designation for Plinabulin in Post-ICI Non-Squamous NSCLC and Strategic Transaction to Advance Global Phase 3 DUBLIN-4 Trial (Fast Track population, 700+ patients, DUBLIN-4 design and interim analysis, Biolin arrangement, DUBLIN-3 non-squamous result, 12 Phase 3 trials against docetaxel)</li>
+  <li id="fn-2"><a href="https://www.sec.gov/Archives/edgar/data/1677940/000117184326007431/exh_991.htm" target="_blank" rel="noopener">Form 8-K filed Nov 13, 2026, Exhibit 99.1</a>: BeyondSpring Reports Third-Quarter 2026 Financial Results and Provides Corporate Update (sale of BeyondSpring Ltd. completed Sep 30, 2026; about 221 China patients)</li>
+  <li id="fn-3"><a href="https://beyondspringpharma.com/wp-content/uploads/2026/12/BeyondSpring-Corporate-Presentation-December-2-2026.pdf?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=beyondspring-ir-2026-12&amp;utm_content=sources" target="_blank" rel="noopener">Corporate presentation, Dec 2, 2026</a>: mechanism, DUBLIN-3 results as published in <i>Lancet Respir Med</i> 12(10) 2024, DUBLIN-4 timeline, patient-pool estimate, pipeline, patent term, team and scientific advisers</li>
+  <li id="fn-4"><a href="https://beyondspringpharma.com/beyondspring-presents-the-latest-update-of-a-phase-2-study-demonstrating-durable-clinical-benefit-of-pembrolizumab-plus-plinabulin-docetaxel-in-metastatic-nsclc-after-progression-on-first-line-immune/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=beyondspring-ir-2026-12&amp;utm_content=sources" target="_blank" rel="noopener">Press release, Jun 2, 2026</a>: BeyondSpring Presents the Latest Update of a Phase 2 Study Demonstrating Durable Clinical Benefit of Pembrolizumab Plus Plinabulin/Docetaxel in Metastatic NSCLC (Study 303, ASCO 2026, Feb 28, 2026 data cutoff)</li>
+  <li id="fn-5"><a href="https://www.sec.gov/Archives/edgar/data/1677940/000117184326007435/bysi20260930_10q.htm" target="_blank" rel="noopener">Quarterly report on Form 10-Q</a> for the quarter ended Sep 30, 2026, filed Nov 16, 2026: SEED stake and long-term equity investment (Note 5), cash and cash equivalents, net loss from continuing operations</li>
+  <li id="fn-6"><a href="https://www.sec.gov/Archives/edgar/data/1677940/000117184326001908/bysi20251231_10k.htm" target="_blank" rel="noopener">Annual report on Form 10-K</a> for 2025, filed Mar 25, 2026: SEED Therapeutics, its partnerships with Eli Lilly and Eisai, and its RBM39 degrader ST-01156</li>
+  <li id="fn-7"><a href="https://www.sec.gov/Archives/edgar/data/1677940/000117184326006600/0001171843-26-006600-index.htm" target="_blank" rel="noopener">Form 8-K filed Oct 13, 2026</a>, Item 5.07: 41,119,820 ordinary shares outstanding and entitled to vote at the Aug 24, 2026 record date</li>
+  <li id="fn-8"><a href="https://www.sec.gov/Archives/edgar/data/1677940/000117184326003908/exh_991.htm" target="_blank" rel="noopener">Form 8-K filed Jun 4, 2026, Exhibit 99.1</a>: BeyondSpring Announces Leadership Transition to Deliver Focused Execution on Its Confirmatory DUBLIN-4 Program and Long-Term Value (effective Jul 1, 2026)</li>
+  <li id="fn-9">Company website, <a href="https://beyondspringpharma.com/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=beyondspring-ir-2026-12&amp;utm_content=sources" target="_blank" rel="noopener">home page</a>: "Plinabulin has been tested in over 12 clinical studies from phase 1 to phase 3"; the two renderings on this page are frames from the company's mechanism-of-action animation shown there</li>
+  <li id="fn-10">Company website, <a href="https://beyondspringpharma.com/team/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=beyondspring-ir-2026-12&amp;utm_content=sources" target="_blank" rel="noopener">team</a>: leadership and photographs</li>
+</ol>
+</div>
+<p class="fls">BeyondSpring files annual reports on Form 10-K, quarterly reports on Form 10-Q and current reports on Form 8-K; its risk factors are in those reports. Plinabulin is investigational and is not approved in any indication. Clinical results on this page are as reported by the company; the DUBLIN-3 figures are from that completed trial and do not predict DUBLIN-4 results. Financial figures are as filed. Numbered notes link each figure to its source document. The enrollment field was drawn for this page from the company's disclosed trial design.</p>
+    <p class="fls"><b>About this page:</b> This is an independent design concept and is not the official BeyondSpring investor relations website. It is not affiliated with, endorsed by, or maintained by BeyondSpring Inc. Figures were assembled from public materials at a point in time and may be outdated; verify every figure against the company's official SEC filings. For official information, visit <a href="https://beyondspringpharma.com/investors/">beyondspringpharma.com</a>.</p>
+    <p class="fls"><b>Forward-Looking Statements:</b> This website contains forward-looking statements within the meaning of the Private Securities Litigation Reform Act of 1995, including statements regarding the company's ability to continue as a going concern and to obtain substantial additional funding for DUBLIN-4 and its other operations; the timing, enrollment, conduct and results of DUBLIN-4, including the performance of Biolin and Bulin in the China portion of the trial; the regulatory path for Plinabulin, including the November 2021 Complete Response Letter on its earlier application; its ability to regain compliance with Nasdaq's minimum bid price and market value of listed securities requirements; the value of and returns from its minority stake in SEED Therapeutics; reliance on third parties for manufacturing and clinical trials; dilution; and its ability to obtain, maintain and enforce its patents. These statements involve known and unknown risks, uncertainties, and other factors that may cause actual results to differ materially from those expressed or implied. We undertake no obligation to update any forward-looking statements except as required by law. See the company's SEC filings, including its most recent 10-K and 10-Q, for a full discussion of risk factors.</p>
+    <p class="market-note">Market data, where shown, is delayed at least 15 minutes and provided for this concept only. Real-time quotes and official figures are available through the company's investor relations site and SEC filings. This page shows no share quote. Figures are from the company's annual report on Form 10-K for 2025, its quarterly report on Form 10-Q for the quarter ended September 30, 2026, its Form 8-K reports and press releases, and its December 2, 2026 corporate presentation, the latest available when this page was built.</p>
+  </div>
+</footer>
+
+<script>
+/* mediaconsole motion: inlined by scaffold.mjs at the end of body, identical on every page; never edit it.
+   Sets html.js, runs the ONE reveal observer (fires the mc:reveal hook), scroll-spy, hamburger aria, and the
+   #hero-motif .paused toggle (off-screen, hidden tab, [data-motif-toggle]). Null-guarded: a failure reveals everything. */
+(function(){
+  var d=document,root=d.documentElement;
+  root.classList.add('js');
+  var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var hasIO='IntersectionObserver' in window;
+  function fire(el,name,detail){
+    var ev;
+    try{ev=new CustomEvent(name,{bubbles:true,detail:detail})}
+    catch(x){ev=d.createEvent('CustomEvent');ev.initCustomEvent(name,true,false,detail)}
+    el.dispatchEvent(ev);
+  }
+  /* mc:reveal fires ONCE per .reveal element, bubbling, as .in lands; detail.reduced is true under reduced motion.
+     Components hook here (counters.js) instead of adding a second observer. */
+  function show(el){
+    if(el.classList.contains('in'))return;
+    el.classList.add('in');
+    fire(el,'mc:reveal',{reduced:reduce});
+  }
+  try{
+    var els=[].slice.call(d.querySelectorAll('.reveal'));
+    if(reduce||!hasIO){els.forEach(show)}
+    else{
+      var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);show(e.target)}})},{threshold:.12});
+      els.forEach(function(el){io.observe(el)});
+    }
+  }catch(err){root.classList.remove('js');[].forEach.call(d.querySelectorAll('.reveal'),function(el){el.classList.add('in')})}
+  try{
+    var burger=d.querySelector('.nav-burger'),links=d.getElementById('nav-links'),nav=d.querySelector('.site-nav');
+    if(burger&&links){
+      var setOpen=function(o){links.classList.toggle('open',o);burger.setAttribute('aria-expanded',o?'true':'false')};
+      burger.addEventListener('click',function(){setOpen(!links.classList.contains('open'))});
+      links.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))setOpen(false)});
+      d.addEventListener('keydown',function(e){if((e.key==='Escape'||e.key==='Esc')&&links.classList.contains('open')){setOpen(false);burger.focus()}});
+    }
+    if(nav){var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>8)};window.addEventListener('scroll',onScroll,{passive:true});onScroll()}
+  }catch(err){}
+  try{
+    var na=[].slice.call(d.querySelectorAll('.nav-links a[href^="#"]:not(.btn)'));
+    if(na.length&&hasIO){
+      var so=new IntersectionObserver(function(en){en.forEach(function(e){
+        if(!e.isIntersecting)return;var id='#'+e.target.id;
+        na.forEach(function(a){var on=a.getAttribute('href')===id;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+      })},{rootMargin:'-40% 0px -55% 0px'});
+      na.forEach(function(a){var t=d.getElementById(a.getAttribute('href').slice(1));if(t)so.observe(t)});
+    }
+  }catch(err){}
+  /* hero motif pause: toggles .paused on #hero-motif (off-screen, hidden tab, or the user's [data-motif-toggle]).
+     The class is the whole contract: substrate CSS pauses every CSS animation inside it; JS motifs watch it (wave.js). */
+  try{
+    var motif=d.getElementById('hero-motif');
+    if(motif&&!reduce){
+      var hero=d.getElementById('hero')||motif,hv=true,user=false,tg=[].slice.call(d.querySelectorAll('[data-motif-toggle]'));
+      var sm=function(){var p=user||!hv||d.hidden;motif.classList.toggle('paused',p)};
+      if(hasIO)new IntersectionObserver(function(en){en.forEach(function(e){hv=e.isIntersecting});sm()},{threshold:0}).observe(hero);
+      d.addEventListener('visibilitychange',sm);
+      tg.forEach(function(b){
+        b.setAttribute('aria-pressed','false');
+        b.addEventListener('click',function(){user=!user;tg.forEach(function(t){t.setAttribute('aria-pressed',user?'true':'false')});sm()});
+      });
+    }
+  }catch(err){}
+})();
+</script>
+</body>
+</html>
